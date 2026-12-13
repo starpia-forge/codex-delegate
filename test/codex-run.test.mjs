@@ -343,7 +343,7 @@ test("a user override turns computer use off for computer-user", t => {
     "computer-user": { computerUse: false },
   });
   assert.deepEqual(args, [
-    "exec", "-m", "gpt-6-astra", "-c", "model_reasoning_effort=medium",
+    "exec", "-m", "gpt-6.3-astra", "-c", "model_reasoning_effort=medium",
     "--dangerously-bypass-approvals-and-sandbox", "--skip-git-repo-check", "-C", cwd, "-o", out,
     ...pluginsOffArgs, "-",
   ]);
@@ -645,7 +645,7 @@ test("interrupt during an exclusive computer-use-off probe stops its tree and re
 });
 
 for (const { role, model, effort } of [
-  { role: "computer-user", model: "gpt-6-astra", effort: "medium" },
+  { role: "computer-user", model: "gpt-6.3-astra", effort: "medium" },
   { role: "implementer", model: "gpt-6.1-sol", effort: "high" },
 ]) {
   const computerUseArgs = role === "computer-user" ? [] : pluginsOffArgs;
@@ -711,7 +711,7 @@ for (const { role, model, effort } of [
 }
 
 for (const { role, model, effort, sandbox, extra } of [
-  { role: "critic", model: "gpt-6-astra", effort: "medium", sandbox: "read-only", extra: [] },
+  { role: "critic", model: "gpt-6.3-astra", effort: "medium", sandbox: "read-only", extra: [] },
   { role: "researcher", model: "gpt-6-luna", effort: "max", sandbox: "read-only", extra: ["-c", "web_search=live"] },
 ]) {
   test(`${role} keeps its existing sandbox and Codex arguments`, t => {
