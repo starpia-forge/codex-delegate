@@ -15,7 +15,7 @@ It vendors the upstream skills as-is and patches only the five workflow entry po
 
 ## Installation
 
-Requires Node.js 18.18+, git and the Codex CLI 0.177.1+ (`npm i -g @openai/codex`, then `codex login`). The critic and computer-user roles run `gpt-6.3-astra`, which OpenAI is rolling out by account; if `doctor` reports it missing, update the Codex CLI or set another model for those roles in `~/.codex-delegate/roles.json`.
+Requires Node.js 18.18+, git and the Codex CLI 0.177.1+ (`npm i -g @openai/codex`, then `codex login`). The critic and computer-user roles run `gpt-6.3-astra`, which OpenAI is rolling out by account; if `doctor` reports it missing, update the Codex CLI and run Codex once (for example `codex exec --skip-git-repo-check "Reply OK"`) so it refreshes its model list, then run `doctor` again. If the model is still missing, your account has not received it yet: set another model for those roles in `~/.codex-delegate/roles.json`.
 
 ```sh
 # Install (latest, or pinned to a tag)

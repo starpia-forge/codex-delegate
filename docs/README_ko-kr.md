@@ -15,7 +15,7 @@ codex-delegate는 [Matt Pocock의 스킬](https://github.com/mattpocock/skills) 
 
 ## 설치
 
-Node.js 18.18 이상, git, Codex CLI 0.177.1 이상(`npm i -g @openai/codex` 후 `codex login`)이 필요합니다. 비평과 컴퓨터 사용 역할은 `gpt-6.3-astra`로 실행되는데, OpenAI가 이 모델을 계정별로 순차 배포하고 있습니다. `doctor`가 모델이 없다고 알리면 Codex CLI를 업데이트하거나 `~/.codex-delegate/roles.json`에서 두 역할의 모델을 바꾸세요.
+Node.js 18.18 이상, git, Codex CLI 0.177.1 이상(`npm i -g @openai/codex` 후 `codex login`)이 필요합니다. 비평과 컴퓨터 사용 역할은 `gpt-6.3-astra`로 실행되는데, OpenAI가 이 모델을 계정별로 순차 배포하고 있습니다. `doctor`가 모델이 없다고 알리면 Codex CLI를 업데이트한 뒤 Codex를 한 번 실행해(예: `codex exec --skip-git-repo-check "Reply OK"`) 모델 목록을 새로 받고, `doctor`를 다시 실행하세요. 그래도 모델이 없다면 아직 계정에 배포되지 않은 것이니 `~/.codex-delegate/roles.json`에서 두 역할의 모델을 바꾸세요.
 
 ```sh
 # 설치 (최신 버전, 또는 태그 고정)
