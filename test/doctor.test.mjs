@@ -26,7 +26,7 @@ else process.exitCode = 1;
     writeFileSync(join(home, ".codex-delegate", "roles.json"), JSON.stringify(overrides));
   }
   writeFileSync(join(codexHome, "models_cache.json"), JSON.stringify({ models: [
-    { slug: "gpt-6-astra", supported_reasoning_levels: [{ effort: "medium" }] },
+    { slug: "gpt-6.3-astra", supported_reasoning_levels: [{ effort: "medium" }] },
     { slug: "gpt-6.1-sol", supported_reasoning_levels: [{ effort: "high" }] },
     { slug: "gpt-6-luna", supported_reasoning_levels: [{ effort: "max" }] },
   ] }));
@@ -35,7 +35,7 @@ else process.exitCode = 1;
   });
   assert.ifError(result.error);
   assert.equal(result.status, status, `${result.stdout}\n${result.stderr}`);
-  assert.match(result.stdout, /^  \[OK  \] Role computer-user: gpt-6-astra \/ medium$/m);
+  assert.match(result.stdout, /^  \[OK  \] Role computer-user: gpt-6.3-astra \/ medium$/m);
   return result.stdout;
 }
 
